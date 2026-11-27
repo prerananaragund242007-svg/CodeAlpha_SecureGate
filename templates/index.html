@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}SecureGate | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">SECURE CODING REVIEW PROJECT</div>
+  <h1>A safer way to<br><span>manage sign-ins.</span></h1>
+  <p class="lead">A demonstration login application built with secure coding practices, input validation, password hashing and request protection.</p>
+  {% if username %}
+    <div class="signedin">You are signed in as <strong>{{ username }}</strong>.</div>
+  {% else %}
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('register') }}">Create account</a>
+      <a class="button secondary" href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  {% endif %}
+</section>
+<section class="grid">
+  <article class="feature"><div class="number">01</div><h3>Password hashing</h3><p>Passwords are stored as one-way hashes, not plain text.</p></article>
+  <article class="feature"><div class="number">02</div><h3>Input validation</h3><p>Username, email and password inputs are checked on the server.</p></article>
+  <article class="feature"><div class="number">03</div><h3>Request protection</h3><p>CSRF tokens, rate limits and security headers add protection.</p></article>
+</section>
+<p class="note">Educational demonstration only. A production system also needs HTTPS, secret management, monitoring, backups and a full security assessment.</p>
+{% endblock %}

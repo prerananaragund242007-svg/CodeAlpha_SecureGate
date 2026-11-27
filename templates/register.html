@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Create account | SecureGate{% endblock %}
+{% block content %}
+<div class="form-card">
+  <div class="eyebrow">GET STARTED</div><h1>Create account</h1>
+  <p class="muted">Use a unique username and a strong password.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username</label><input name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required autocomplete="username">
+    <label>Email</label><input type="email" name="email" maxlength="120" required autocomplete="email">
+    <label>Password</label><input type="password" name="password" minlength="8" maxlength="128" required autocomplete="new-password">
+    <small>Use at least 8 characters. Never reuse an important password.</small>
+    <button class="button primary full" type="submit">Create account</button>
+  </form>
+  <p class="muted center">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div>
+{% endblock %}
